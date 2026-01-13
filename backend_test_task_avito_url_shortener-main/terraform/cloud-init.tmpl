@@ -1,0 +1,50 @@
+#cloud-config
+packages:
+  - docker.io
+  - docker-compose
+runcmd:
+  - systemctl enable docker
+  - systemctl start docker
+  - usermod -aG docker ubuntu
+  - mkdir -p /home/ubuntu/app
+  - |
+    cat > /home/ubuntu/app/docker-compose.cloud.yml << 'EOF'
+version: '3.8'
+services:
+  app:
+    image: cr.yandex/${registry_id}/fastapi-url-shortener:v1.0
+    ports:
+      - "80:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://user:password@db:5432/mydb
+    depends_on:
+      - db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  db:
+    image: postgres:13
+    environment:
+      POSTGRES_DB: mydb
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d mydb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_:
+EOF
+  - cd /home/ubuntu/app && docker-compose -f docker-compose.cloud.yml up -d
+final_message: "The app is running at http://$INSTANCE_IP"

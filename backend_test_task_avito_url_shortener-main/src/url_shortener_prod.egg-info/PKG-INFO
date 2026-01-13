@@ -1,0 +1,38 @@
+Metadata-Version: 2.4
+Name: url-shortener-prod
+Version: 0.1.0
+Summary: Add your description here
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: aiosqlite>=0.21.0
+Requires-Dist: asyncpg>=0.30.0
+Requires-Dist: fastapi>=0.121.1
+Requires-Dist: greenlet>=3.2.4
+Requires-Dist: httpx>=0.28.1
+Requires-Dist: pytest>=8.4.2
+Requires-Dist: pytest-asyncio>=1.2.0
+Requires-Dist: sqlalchemy>=2.0.44
+Requires-Dist: uvicorn>=0.38.0
+
+## Решение тестового задания в Авито на Backend разработчика
+
+Видео с разбором: https://youtu.be/qe--uV1qJMI
+
+Само тестовое задание: https://github.com/avito-tech/auto-backend-trainee-assignment
+
+> [!NOTE]
+> Список Тестовых заданий в Бигтех компании: https://solvit.space/test-tasks
+
+### Стек
+
+#### Python
+- Python 3.12
+- FastAPI + Pydantic
+- SQLAlchemy + asyncpg
+- Pytest
+
+#### База данных
+- PostgreSQL
+
+#### Прочее
+- Docker Compose
